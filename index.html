@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helping Hand</title>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GG-TMWE49K7JB', { debug_mode: true });
+  </script>
+
+  <!-- Fundraise Up test mode -->
+  <script>
+    window.fundraiseup_livemode = false;
+  </script>
+
+  <!-- Fundraise Up: code received from the organization -->
+  <script>
+    (function(w,d,s,n,a){if(!w[n]){var l='call,catch,on,once,set,then,track'
+    .split(','),i,o=function(n){return'function'==typeof n?o.l.push([arguments])&&o
+    :function(){return o.l.push([n,arguments])&&o}},t=d.getElementsByTagName(s)[0],
+    j=d.createElement(s);j.async=!0;j.src='https://cdn.fundraiseup.com/widget/'+a;
+    t.parentNode.insertBefore(j,t);o.s=Date.now();o.v=4;o.h=w.location.href;o.l=[];
+    for(i=0;i<7;i++)o[l[i]]=o(l[i]);w[n]=o}
+    })(window,document,'script','FundraiseUp','AEMZUDUM');
+  </script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+    .donate-btn {
+      display: inline-block;
+      padding: 14px 22px;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Helping Hand</h1>
+  <p>Test page for Fundraise Up + Google Analytics 4</p>
+
+  <!-- Button code received from the organization -->
+  <a href="#XJKDHSTQ" class="donate-btn">Donate</a>
+
+  <script>
+    FundraiseUp.on('checkoutOpen', function(details) {
+      gtag('event', 'fundraiseup_checkout_open', {
+        page_location: window.location.href,
+        page_title: document.title,
+        campaign_id: details?.campaign?.id || '',
+        campaign_name: details?.campaign?.name || ''
+      });
+    });
+
+    FundraiseUp.on('donationComplete', function(details) {
+      const donation = details?.donation || {};
+      const campaign = details?.campaign || {};
+
+      gtag('event', 'purchase', {
+        transaction_id: donation.id || ('test_' + Date.now()),
+        value: donation.amount || 0,
+        currency: donation.currency || 'USD',
+        items: [{
+          item_id: campaign.id || 'fundraiseup_campaign',
+          item_name: campaign.name || 'Donation',
+          item_category: 'donation',
+          price: donation.amount || 0,
+          quantity: 1
+        }]
+      });
+    });
+  </script>
+</body>
+</html>
